@@ -243,8 +243,9 @@ await authara.signOut();
 
 Every generated public/user operation is available directly on the client.
 Session-creating calls use `session_transport=token`; protected calls use the
-in-memory bearer token. `signOut()` attempts `/tokens/revoke` and always removes
-local credentials, including while offline.
+in-memory bearer token. `signOut()` removes the local refresh token before
+waiting for best-effort revocation. Local credential removal lasts through a
+restart even when the request stalls.
 
 ## What the application still configures
 
