@@ -161,20 +161,41 @@ describe("AutharaNativeClient", () => {
     expect(client.getAccessToken()).toBeNull();
   });
 
-  it("revokes remotely and always clears the local refresh token", async () => {
+  it("clears the stored refresh token before waiting for remote revocation", async () => {
     const storage = createMemoryTokenStorage();
     await storage.setRefreshToken("refresh-1");
-    const fetch = vi.fn(async () =>
-      json(500, { error: { code: "internal_error" } }),
-    );
+    let finishRevoke!: (response: Response) => void;
+    const pendingRevoke = new Promise<Response>((resolve) => {
+      finishRevoke = resolve;
+    });
+    const fetch = vi.fn(async () => pendingRevoke);
     const client = createAuthara({
       baseUrl: "https://auth.example.com",
       storage,
       fetch,
     });
 
-    await expect(client.signOut()).resolves.toBeUndefined();
+    const signOut = client.signOut();
+    await vi.waitFor(() => expect(fetch).toHaveBeenCalledTimes(1));
+    const tokenDuringRevoke = await storage.getRefreshToken();
+    const restartedClient = createAuthara({
+      baseUrl: "https://auth.example.com",
+      storage,
+      fetch: vi.fn(async () => json(500)),
+    });
+    const restored = await restartedClient.restore();
+    finishRevoke(json(500, { error: { code: "internal_error" } }));
+    await expect(signOut).resolves.toBeUndefined();
 
+    expect(tokenDuringRevoke).toBeNull();
+    expect(restored).toBe(false);
+    expect(fetch).toHaveBeenCalledWith(
+      "https://auth.example.com/auth/api/v1/tokens/revoke",
+      expect.objectContaining({
+        method: "POST",
+        body: JSON.stringify({ refresh_token: "refresh-1" }),
+      }),
+    );
     expect(await storage.getRefreshToken()).toBeNull();
     expect(client.getAccessToken()).toBeNull();
     expect(client.getSessionSnapshot().status).toBe("anonymous");

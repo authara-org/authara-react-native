@@ -121,15 +121,17 @@ export class AutharaClient {
         refreshToken = await this.storage.getRefreshToken();
         if (this.sessionGeneration !== generation) return;
       }
+    } catch {
+      // A failed read can still be followed by local credential removal.
+    }
+    try {
+      await this.removeStoredRefreshToken(generation);
+    } finally {
       if (refreshToken) {
         await this.rawRequest("POST", "/auth/api/v1/tokens/revoke", {
           body: { refresh_token: refreshToken },
-        });
+        }).catch(() => undefined);
       }
-    } catch {
-      // Local sign-out must still complete while offline.
-    } finally {
-      await this.removeStoredRefreshToken(generation);
     }
   }
 
