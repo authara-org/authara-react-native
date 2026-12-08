@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.4](https://github.com/authara-org/authara-react-native/compare/v0.3.3...v0.3.4) (2026-12-08)
+
+
+### Bug Fixes
+
+* remove the stored refresh token before revocation ([#37](https://github.com/authara-org/authara-react-native/issues/37)) ([4fd5cb1](https://github.com/authara-org/authara-react-native/commit/4fd5cb10aa53bc1351adba8bb8e856ad4501677e))
+
 ## [0.3.3](https://github.com/authara-org/authara-react-native/compare/v0.3.2...v0.3.3) (2026-11-21)
 
 
