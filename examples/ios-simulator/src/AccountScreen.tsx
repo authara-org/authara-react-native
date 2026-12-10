@@ -179,7 +179,11 @@ export function AccountScreen() {
             />
             <DataRow
               label="Organization"
-              value={currentUser?.organization.name ?? "Loading…"}
+              value={
+                currentUser
+                  ? (currentUser.organization?.name ?? "No active organization")
+                  : "Loading…"
+              }
               last
             />
           </Card>
