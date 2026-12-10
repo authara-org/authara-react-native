@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/authara-org/authara-react-native/compare/v0.3.4...v0.4.0) (2026-12-10)
+
+
+### Features
+
+* **api:** generate client from authara-core v0.37.0 ([#46](https://github.com/authara-org/authara-react-native/issues/46)) ([e656990](https://github.com/authara-org/authara-react-native/commit/e656990c3f453210e83083193b16a3dfb2bde6e9))
+
 ## [0.3.4](https://github.com/authara-org/authara-react-native/compare/v0.3.3...v0.3.4) (2026-12-08)
 
 
