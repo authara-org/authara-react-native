@@ -82,6 +82,7 @@ const session = {
     id: "00000000-0000-0000-0000-000000000001",
     email: "user@example.com",
     email_verified: true,
+    account_kind: "standard" as const,
     username: "user",
     disabled: false,
     created_at: "2026-10-16T20:00:00Z",
